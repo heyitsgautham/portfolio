@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off-track dependencies in Jira without Premium — Delivery Risk for Jira</title>
+<meta name="description" content="How to find blocked work scheduled to start before its blocker finishes, across projects, on Jira Free or Standard.">
+<style>
+:root{--paper:#FBFAF8;--paper-2:#F3F1EC;--ink:#15171B;--ink-2:#4A4740;
+  --muted:#716B61;--rule:#DEDAD1;--rule-2:#EBE7DF;--signal:#BE3A11;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#15161A;--paper-2:#1B1D22;--ink:#E9E5DC;--ink-2:#B5AFA3;
+  --muted:#8A847A;--rule:#2C2E35;--rule-2:#24262C;--signal:#FF7043}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:44rem;margin:0 auto;padding:56px 24px 96px}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:36px}
+header .k{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted)}
+header h1{margin:10px 0 0;font:600 30px/1.2 var(--sans);letter-spacing:-.01em}
+header .sub{margin-top:8px;color:var(--muted);font-size:14px}
+h2{margin:44px 0 14px;font:600 20px/1.3 var(--sans);letter-spacing:-.01em}
+h3{margin:30px 0 10px;font:600 16px/1.35 var(--sans)}
+p,li{color:var(--ink-2)}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:0 0 7px}
+strong{color:var(--ink);font-weight:600}
+code{font:400 .88em var(--mono);background:var(--paper-2);padding:2px 5px;
+  border-radius:3px;color:var(--ink)}
+pre{background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;
+  padding:14px 16px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font-size:13px;line-height:1.6}
+blockquote{margin:0 0 18px;padding:2px 0 2px 18px;border-left:3px solid var(--signal);
+  color:var(--ink-2)}
+table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-2);
+  vertical-align:top}
+th{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--rule)}
+hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+a{color:var(--signal)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+  color:var(--muted);font-size:13px}
+footer nav{margin-bottom:10px}
+/* 24px tall, which is what WCAG 2.2 asks of a control, and the only link on
+   either page. */
+footer nav a{color:var(--signal);display:inline-flex;align-items:center;
+  min-height:24px;text-decoration:underline;text-underline-offset:2px}
+footer nav a:hover{text-decoration-thickness:2px}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="k">Delivery Risk for Jira</div>
+  <h1>Off-track dependencies in Jira without Premium</h1>
+  <div class="sub">How to find blocked work scheduled to start before its blocker finishes, across projects, on Jira Free or Standard.</div>
+</header>
+<p>A dependency is off-track when the blocked work item is scheduled to start before the item blocking it is due. Usually nobody did anything wrong. One team&#x27;s dates slipped, and the team waiting on them never moved theirs. Jira keeps the link between the two items, but it does nothing about the dates.</p>
+<p>This page covers what Jira shows you on each plan, a free way to check by hand, and where that stops working.</p>
+<h2>What Jira gives you</h2>
+<table><thead><tr><th>Tool, and the plans that have it</th><th>Shows a date clash</th><th>Across spaces</th></tr></thead><tbody><tr><td>The timeline in a software space, every plan</td><td>Yes, the dependency line turns red when dates overlap</td><td>No</td></tr><tr><td>Plans (formerly Advanced Roadmaps), Premium and Enterprise only</td><td>Yes, the line turns red on conflicting dates</td><td>Yes</td></tr><tr><td>A JQL filter, every plan</td><td>No, it lists the links but compares no dates</td><td>Yes</td></tr><tr><td>An Automation rule, every plan</td><td>Only what you build into it</td><td>Yes</td></tr></tbody></table>
+<p>The timeline is the gap most teams hit. Atlassian&#x27;s own page on timeline dependencies says it &quot;can only show work items with the Blocks work item link type and link work items from a single space.&quot; So the timeline catches a clash inside one team&#x27;s space and misses the one that crosses into another team&#x27;s, which is usually the one that hurts.</p>
+<h2>The free check, by hand</h2>
+<p>Start with a filter for blocked work that isn&#x27;t finished:</p>
+<pre><code>issueLinkType = &quot;is blocked by&quot; AND statusCategory != Done ORDER BY duedate ASC</code></pre>
+<ol><li>Open each result and compare its start date with the due date of every item that blocks it.</li><li>Where the blocker is due after the blocked item starts, that dependency is off-track. Move the blocked item, or talk to the team that owns the blocker.</li></ol>
+<p>This is fine for ten dependencies and tedious for a hundred. It also misses the second-order damage, because moving one blocked item can push it past something it blocks in turn.</p>
+<h2>Moving dates with Automation</h2>
+<p>Trudy Claspill, an Atlassian Community Champion, wrote up an Automation rule that shifts a blocked item when its predecessor&#x27;s dates change: <a href="https://community.atlassian.com/forums/Jira-articles/Updating-dependent-task-s-dates-when-predecessor-task-date/ba-p/2816977">Updating dependent task&#x27;s dates when predecessor task date changes</a>. Two things catch people who build it.</p>
+<ul><li>Turn on <strong>Allow rule trigger</strong> in the rule details, or the change stops after one hop. With it on, Automation stops a chain of rules after 10 hops and reports &quot;Chain length: 10&quot;.</li><li>Start date is not a system field the way Due date is. Refer to it by its exact name, <code>{{issue.Start date}}</code>, or by its customfield ID.</li></ul>
+<p>The rule fires on every date change, so dragging a whole epic on the timeline fires it for every child that moves, and blocked work can get pushed twice. It also moves dates the moment something changes, with no step where you see the result first.</p>
+<h2>Delivery Risk for Jira</h2>
+<p>Delivery Risk is a free Jira Cloud app I built for the cross-space case. It doesn&#x27;t use Plans, so it doesn&#x27;t need Premium.</p>
+<ul><li>It reads your Blocks links and dates across every project in a JQL query, and lists each dependency where the blocked item starts before its blocker finishes.</li><li>It ranks them by how much work sits behind the blocked item, so a two-day clash that holds up three teams comes before a fifty-day one that holds up nothing.</li><li>For each one it works out every downstream move the fix needs, keeps each item&#x27;s duration, and stages the new dates as a draft.</li><li>Nothing is written to Jira until you press Publish. It only ever changes the due date and your start-date field.</li></ul>
+<p><a href="https://marketplace.atlassian.com/apps/4141788484/delivery-risk-for-jira">Delivery Risk on the Atlassian Marketplace</a> · <a href="docs.html">How it works</a></p>
+<h2>Sources</h2>
+<ul><li>Atlassian, <a href="https://www.atlassian.com/software/jira/pricing">Jira pricing</a>, which puts the timeline on every plan and cross-team dependencies on Premium and Enterprise</li><li>Atlassian, <a href="https://support.atlassian.com/jira-software-cloud/docs/manage-dependencies-between-epics-on-the-timeline/">What are dependencies on the timeline?</a></li><li>Atlassian, <a href="https://support.atlassian.com/jira-software-cloud/docs/change-how-advanced-roadmaps-displays-dependencies/">Change how your plan timeline displays dependencies</a>, which notes plans are &quot;only available as part of Jira Cloud Premium and Enterprise&quot;</li><li>Atlassian Community, <a href="https://community.atlassian.com/forums/discussion/3266940/auto-schedule-in-plans-for-jira-cloud-is-not-moving-dates-for-dependencies">Auto-Schedule in Plans for Jira Cloud is not moving dates for dependencies</a>, July 2026</li></ul>
+<footer>
+<nav aria-label="Other pages"><a href="docs.html">Documentation</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></nav>
+Delivery Risk for Jira. Runs on Atlassian: no external servers, no data
+egress, no analytics, no cookies.</footer>
+</div></body></html>

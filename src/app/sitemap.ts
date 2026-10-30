@@ -37,5 +37,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : 0.6,
   }));
 
-  return [...routes, ...components, ...projects];
+  // Static guide in public/, the only Delivery Risk page written for search.
+  const guides = [
+    {
+      url: `${SITE_INFO.url}/delivery-risk/off-track-dependencies.html`,
+      lastModified: dayjs("2026-10-30").toISOString(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+  ];
+
+  return [...routes, ...components, ...projects, ...guides];
 }
