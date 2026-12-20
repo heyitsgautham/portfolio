@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+const isDevelopment = process.env.NODE_ENV === "development";
+
 const nextConfig: NextConfig = {
+  distDir: isDevelopment ? ".next-dev" : ".next",
   reactStrictMode: true,
   transpilePackages: ["next-mdx-remote"],
   allowedDevOrigins: ["localhost"],

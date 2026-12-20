@@ -1,4 +1,9 @@
-import { RiGithubLine, RiLinkedinBoxLine, RiMailLine } from "react-icons/ri";
+import {
+  RiGithubLine,
+  RiLinkedinBoxLine,
+  RiMailLine,
+  RiTwitterXLine,
+} from "react-icons/ri";
 
 import type { SocialLink } from "../types/social-links";
 
@@ -14,6 +19,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     title: "GitHub",
     description: "heyitsgautham",
     href: "https://github.com/heyitsgautham",
+  },
+  {
+    icon: RiTwitterXLine,
+    title: "X",
+    description: "@heyitsgauthams",
+    href: "https://x.com/heyitsgauthams",
   },
   {
     icon: RiMailLine,

@@ -1,11 +1,13 @@
 import dayjs from "dayjs";
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
+import { About } from "@/features/profile/components/about";
 import { Certifications } from "@/features/profile/components/certifications";
 import { Contact } from "@/features/profile/components/contact";
 import { Education } from "@/features/profile/components/education";
 import { Experiences } from "@/features/profile/components/experiences";
 import { GitHubContributions } from "@/features/profile/components/github-contributions";
+import { ImpactStrip } from "@/features/profile/components/impact-strip";
 import { ProfileCover } from "@/features/profile/components/profile-cover";
 import { ProfileHero } from "@/features/profile/components/profile-hero";
 import { Projects } from "@/features/profile/components/projects";
@@ -28,18 +30,22 @@ export default function Page() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ProfileHero />
+        <ImpactStrip />
         <Separator />
 
-        <GitHubContributions />
-        <Separator />
-
-        <TechStack />
+        <About />
         <Separator />
 
         <Experiences />
         <Separator />
 
         <Projects />
+        <Separator />
+
+        <TechStack />
+        <Separator />
+
+        <GitHubContributions />
         <Separator />
 
         <Education />
@@ -76,7 +82,7 @@ function Separator({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-20 w-full sm:h-24",
+        "relative flex h-16 w-full sm:h-20",
         "before:absolute before:top-1/2 before:left-0 before:-z-1 before:h-px before:w-full before:-translate-y-1/2",
         "before:bg-gradient-to-r before:from-transparent before:via-border before:to-transparent",
         className

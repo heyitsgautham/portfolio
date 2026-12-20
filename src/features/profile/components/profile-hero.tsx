@@ -5,51 +5,11 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
 import React, { useState } from "react";
 
-import { getIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import { SOCIAL_LINKS } from "@/features/profile/data/social-links";
 import { USER } from "@/features/profile/data/user";
-import { cn } from "@/lib/utils";
 import { FlipSentences } from "@/registry/flip-sentences";
-
-import { VerifiedIcon } from "./verified-icon";
-
-function TechPill({
-  name,
-  iconKey,
-  className,
-  url,
-}: {
-  name: string;
-  iconKey: string;
-  className?: string;
-  url: string;
-}) {
-  const icon = getIcon(iconKey, 14);
-  // Clone the icon to strip its alt text — it's decorative since {name} is already visible.
-  // Without this, copied text includes the image alt + the label, e.g. "n8nn8n".
-  const decorativeIcon =
-    icon && React.isValidElement(icon)
-      ? React.cloneElement(icon as React.ReactElement<{ alt: string }>, {
-          alt: "",
-        })
-      : icon;
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2 py-0.5 align-middle text-sm font-medium text-foreground transition-colors hover:bg-muted",
-        className
-      )}
-    >
-      {decorativeIcon}
-      {name}
-    </a>
-  );
-}
 
 export function ProfileHero() {
   const [isHovered, setIsHovered] = useState(false);
@@ -90,8 +50,8 @@ export function ProfileHero() {
   };
 
   return (
-    <section className="flex flex-col gap-3 py-2 sm:flex-row">
-      {/* Profile Picture & Status - 3D Holographic */}
+    <section className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:gap-6">
+      {/* Profile Picture - 3D Tilt */}
       <div className="shrink-0">
         <motion.div
           onMouseMove={handleMouseMove}
@@ -110,57 +70,25 @@ export function ProfileHero() {
               transform: "translateZ(50px)",
               transformStyle: "preserve-3d",
             }}
-            className="relative size-32 sm:size-36 md:size-44"
+            className="relative size-28 sm:size-36 md:size-44"
           >
             <div className="relative size-full overflow-hidden rounded-full border-4 border-border shadow-xl">
               <Image
                 src={USER.avatar}
                 alt={USER.displayName}
                 fill
-                sizes="(max-width: 640px) 128px, (max-width: 768px) 144px, 176px"
+                sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 176px"
                 className="object-cover object-[center_15%]"
                 priority
               />
 
-              {/* Holographic overlay - subtle */}
+              {/* Subtle specular overlay on hover */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-info/10 via-transparent to-info/10"
                 animate={{ opacity: isHovered ? 0.3 : 0 }}
                 transition={{ duration: 0.3 }}
               />
             </div>
-
-            {/* Status indicator */}
-            <motion.div
-              style={{
-                transform: "translateZ(75px)",
-              }}
-              className="absolute right-3 bottom-3 sm:right-4 sm:bottom-4"
-            >
-              <motion.div
-                className="relative size-6 sm:size-7"
-                animate={{
-                  scale: isHovered ? [1, 1.1, 1] : 1,
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                }}
-              >
-                <div className="absolute inset-0 rounded-full border-4 border-background bg-green-500 shadow-sm" />
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-green-400"
-                  animate={{
-                    scale: [1, 1.4, 1],
-                    opacity: [0.6, 0, 0.6],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                  }}
-                />
-              </motion.div>
-            </motion.div>
 
             {/* Subtle ambient glow */}
             <motion.div
@@ -178,76 +106,25 @@ export function ProfileHero() {
       {/* Content */}
       <div className="flex flex-1 flex-col justify-center gap-3 p-1 sm:p-2">
         <div>
-          <h1 className="flex items-center text-4xl font-bold md:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
             {USER.displayName}
-            &nbsp;
-            <SimpleTooltip content="Verified">
-              <VerifiedIcon className="size-[0.5em] text-info select-none" />
-            </SimpleTooltip>
           </h1>
 
-          <div className="mt-3">
+          <div className="mt-2">
             <FlipSentences sentences={USER.flipSentences} />
           </div>
         </div>
 
-        <div className="max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          <p>
-            I build intelligent systems with{" "}
-            <TechPill
-              name="LLMs"
-              iconKey="openai"
-              className="text-foreground"
-              url="https://openai.com"
-            />
-            ,{" "}
-            <TechPill
-              name="RAG"
-              iconKey="langchain-color"
-              className="text-foreground"
-              url="https://www.langchain.com"
-            />
-            , and{" "}
-            <TechPill
-              name="Python"
-              iconKey="python"
-              className="border-[#3776AB]/20 bg-[#3776AB]/10 text-[#3776AB]"
-              url="https://www.python.org"
-            />
-            . SIH&apos;25 Finalist, dual degree at IIT Madras & SEC. Ex-SWE
-            Intern at Presidio building production AI systems with{" "}
-            <TechPill
-              name="FastAPI"
-              iconKey="fastapi"
-              className="border-[#009688]/20 bg-[#009688]/10 text-[#009688]"
-              url="https://fastapi.tiangolo.com"
-            />
-            ,{" "}
-            <TechPill
-              name="PostgreSQL"
-              iconKey="postgresql"
-              className="border-[#336791]/20 bg-[#336791]/10 text-[#336791]"
-              url="https://www.postgresql.org"
-            />
-            , and{" "}
-            <TechPill
-              name="AWS"
-              iconKey="aws"
-              className="border-[#FF9900]/20 bg-[#FF9900]/10 text-[#FF9900]"
-              url="https://aws.amazon.com"
-            />
-            .
-          </p>
-        </div>
+        <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          I build production voice-AI pipelines, reliable backend systems, and
+          full-stack developer tools—from FastAPI, PostgreSQL, and Temporal to
+          Twilio, Vapi, and Next.js.
+        </p>
 
         {/* Actions */}
-        <div className="flex flex-wrap gap-4">
-          <Button asChild size="lg" className="rounded-full px-8">
-            <a
-              href="https://drive.google.com/uc?export=download&id=1fu2z3JDIhEjAfzFkT7xQw-bDPCz3Dpmf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+        <div className="flex flex-wrap gap-3 pt-1">
+          <Button asChild size="lg" className="rounded-full px-7">
+            <a href="/resume">
               <FileTextIcon className="mr-2 size-4" />
               Resume / CV
             </a>
@@ -256,7 +133,7 @@ export function ProfileHero() {
             asChild
             variant="secondary"
             size="lg"
-            className="rounded-full px-8"
+            className="rounded-full px-7"
           >
             <a href={`mailto:${atob(USER.email)}`}>
               <MailIcon className="mr-2 size-4" />
@@ -266,13 +143,13 @@ export function ProfileHero() {
         </div>
 
         {/* Social Links */}
-        <div className="flex flex-wrap gap-3">
-          {SOCIAL_LINKS.map((link, index) => {
+        <div className="flex flex-wrap items-center gap-4 pt-1">
+          {SOCIAL_LINKS.map((link) => {
             const IconComponent =
               typeof link.icon === "function" ? link.icon : null;
 
             return (
-              <SimpleTooltip key={index} content={link.title}>
+              <SimpleTooltip key={link.title} content={link.title}>
                 <a
                   href={link.href}
                   target="_blank"

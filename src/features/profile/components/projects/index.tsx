@@ -7,7 +7,7 @@ import { Panel, PanelContent, PanelHeader, PanelTitle } from "../panel";
 import { FeaturedProjectsGrid } from "./featured-projects-grid";
 
 export function Projects() {
-  const featuredProjects = PROJECTS.slice(0, 3);
+  const featuredProjects = PROJECTS.slice(0, 6);
 
   return (
     <Panel id="projects">
@@ -23,22 +23,19 @@ export function Projects() {
       <PanelContent className="px-0">
         <div className="relative left-1/2 w-screen -translate-x-1/2 px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
-            <div>
-              <h3 className="mb-4 text-sm font-medium text-muted-foreground">
-                
-              </h3>
-              <FeaturedProjectsGrid projects={featuredProjects} />
-            </div>
+            <FeaturedProjectsGrid projects={featuredProjects} />
 
             {PROJECTS.length > featuredProjects.length && (
               <div className="flex justify-center pt-4">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="min-w-[200px]"
+                  className="min-w-[220px]"
                   asChild
                 >
-                  <Link href="/projects">Show More</Link>
+                  <Link href="/projects">
+                    View All {PROJECTS.length} Projects
+                  </Link>
                 </Button>
               </div>
             )}

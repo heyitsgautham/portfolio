@@ -4,15 +4,27 @@ import {
   SiAccenture,
   SiAnthropic,
   SiCoursera,
+  SiDjango,
+  SiDuckdb,
   SiGithub,
+  SiGithubactions,
   SiGoogle,
+  SiHuggingface,
   SiLinkedin,
   SiMarkdown,
   SiMeta,
   SiOpenai,
+  SiPydantic,
+  SiPytest,
   SiReact,
+  SiReactquery,
+  SiResend,
+  SiRust,
   SiShadcnui,
+  SiSqlalchemy,
+  SiTemporal,
   SiTerraform,
+  SiTwilio,
   SiVercel,
   SiX,
 } from "react-icons/si";
@@ -101,6 +113,46 @@ export const Icons = {
   accenture: (props: IconProps) => <SiAccenture {...props} />,
   coursera: (props: IconProps) => <SiCoursera {...props} />,
   terraform: (props: IconProps) => <SiTerraform {...props} />,
+  rust: (props: IconProps) => <SiRust {...props} />,
+  django: (props: IconProps) => <SiDjango {...props} />,
+  duckdb: (props: IconProps) => <SiDuckdb {...props} />,
+  twilio: (props: IconProps) => <SiTwilio {...props} />,
+  temporal: (props: IconProps) => <SiTemporal {...props} />,
+  pydantic: (props: IconProps) => <SiPydantic {...props} />,
+  sqlalchemy: (props: IconProps) => <SiSqlalchemy {...props} />,
+  huggingface: (props: IconProps) => <SiHuggingface {...props} />,
+  githubactions: (props: IconProps) => <SiGithubactions {...props} />,
+  pytest: (props: IconProps) => <SiPytest {...props} />,
+  resend: (props: IconProps) => <SiResend {...props} />,
+  "tanstack query": (props: IconProps) => <SiReactquery {...props} />,
+  sql: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+      <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+    </svg>
+  ),
+  vapi: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+      <line x1="12" x2="12" y1="19" y2="22" />
+    </svg>
+  ),
+  playwright: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M3 6.5c0-1 1-1.8 2-1.5l7 2c1 .3 1.5 1.2 1.2 2.2l-1.5 6.8a5 5 0 0 1-9.4-1.2L3 6.5Z" />
+      <path d="M13 7.5l6-1.5c1-.3 2 .5 2 1.5l-.7 7.3a5 5 0 0 1-8.6 2.7" />
+      <circle cx="7.2" cy="10.2" r="0.8" fill="currentColor" />
+      <circle cx="16.8" cy="10.2" r="0.8" fill="currentColor" />
+    </svg>
+  ),
+  chromadb: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="9" cy="12" r="5" />
+      <circle cx="15" cy="12" r="5" />
+    </svg>
+  ),
   openai: (props: IconProps) => <SiOpenai {...props} />,
   codex: (props: IconProps) => <SiOpenai {...props} />,
   claude: (props: IconProps) => <SiAnthropic {...props} />,

@@ -1,5 +1,9 @@
 import type { User } from "@/features/profile/types/user";
 
+import { LOKAM_EMPLOYMENT } from "./employment";
+
+const CURRENT_POSITION = LOKAM_EMPLOYMENT.positions[0];
+
 export const USER: User = {
   firstName: "Gautham Krishna",
   lastName: "S",
@@ -7,54 +11,62 @@ export const USER: User = {
   username: "heyitsgautham",
   gender: "male",
   pronouns: "he/him",
-  bio: "AI Engineer | SIH '25 Finalist | Dual Degree @ IIT Madras & SEC | LLMs, RAG, Deep Learning | Ex-Presidio",
+  bio: "Founding Full-Stack & AI Engineer @ Lokam.ai | Voice AI, LLMs, FastAPI, TypeScript, AWS | Dual Degree @ IIT Madras & SEC",
   flipSentences: [
-    "SIH '25 Finalist",
-    "Ex-SWE Intern @ Presidio",
-    "BS @ IIT Madras",
-    "Building with LLMs & RAG",
-    "Full-Stack AI Developer",
+    "Founding Software Engineer @ Lokam.ai",
+    "Voice AI, LLMs & Production Systems",
+    "SIH '25 Grand Finale Finalist",
+    "Dual Degree @ IIT Madras & SEC",
   ],
   address: "Chennai, Tamil Nadu, India",
-  phoneNumber: "", // Add base64 encoded phone if needed
+  phoneNumber: "",
   email: "aGV5aXRzZ2F1dGhhbUBnbWFpbC5jb20=", // base64 encoded heyitsgautham@gmail.com
   website: "https://gauthamkrishna.dev",
-  jobTitle: "AI Engineer",
+  jobTitle: CURRENT_POSITION.title,
   jobs: [
     {
-      title: "Software Engineer Intern",
-      company: "Presidio",
-      website: "https://presidio.com",
+      title: CURRENT_POSITION.title,
+      company: LOKAM_EMPLOYMENT.companyName,
+      website: LOKAM_EMPLOYMENT.companyUrl ?? "",
     },
   ],
   about: `
-I don't just study AI; I build with it.
+Founding full-stack and AI engineer at **Lokam.ai**, a US startup whose voice-AI agents call car-dealership customers for service and sales follow-up. I own production call-quality monitoring, Twilio telephony, customer messaging, and LLM reliability across **FastAPI, PostgreSQL, Temporal, AWS, Terraform, React, and TypeScript**—having shipped 183 merged PRs across the core product, internal eval tooling, and marketing site.
 
-As an **SIH'25 Finalist** and **Ex-Software Engineer Intern at Presidio**, I've moved beyond theory to engineer production-grade AI systems. I architected multi-domain RAG systems, built AI-powered resume screening platforms that cut screening time by 98%, and deployed microservices on AWS using Terraform.
+Previously interned at **Presidio**, shipping AI resume screening, cloud-native AWS ECS Fargate microservices with Terraform, and real-time analytics engines. Outside work, I build practical software across the stack—from live paid **Apify Store scrapers & an MCP server** and conversational AI honeypots to **Rust NIST 800-88 disk sanitizers**, weather-aware routing apps, and Atlassian Forge tools.
 
-Currently pursuing a dual degree: **BS in Data Science at IIT Madras** alongside a **B.Tech in AI/ML at SEC**. I balance rigorous academics with hands-on development.
-
-My focus: Building intelligent systems with **LLMs, RAG, and Deep Learning** while shipping full-stack applications with cloud-native deployments. Most academic and experimental work lives in private repositories.
+Pursuing a dual degree: **BS in Data Science & Applications at IIT Madras (9.1 CGPA)** alongside a **B.Tech in AI & ML at Saveetha Engineering College (8.8 CGPA, 100% merit scholarship)**.
   `,
-  avatar: "/images/avatar.webp", // Replace with your actual avatar image (400x400px recommended)
-  ogImage: "/images/og-image.webp", // Replace with your actual OG image (1200x630px)
-  namePronunciationUrl: "", // Optional: Add if you create one
+  avatar: "/images/avatar.webp",
+  ogImage: "/og/simple?title=Gautham%20Krishna",
+  namePronunciationUrl: "",
   keywords: [
     "Gautham Krishna",
-    "Gautham Krishna AI Engineer",
-    "Gautham Krishna Chennai",
-    "Gautham Krishna IIT Madras",
     "Gautham Krishna S",
     "heyitsgautham",
-    "AI Engineer Chennai",
-    "LLM Engineer India",
-    "RAG Developer",
-    "GenAI Developer",
-    "SIH Finalist",
-    "IIT Madras Data Science",
+    "Founding Software Engineer",
+    "Full-Stack AI Engineer",
+    "Voice AI Engineer",
+    "Lokam.ai",
+    "FastAPI",
+    "TypeScript",
+    "PostgreSQL",
+    "Temporal",
+    "Twilio",
+    "Vapi",
+    "OpenAI",
+    "Claude",
+    "Resend",
+    "Rust",
+    "DuckDB",
+    "Playwright",
+    "MCP",
+    "AWS",
+    "Terraform",
     "Presidio",
-    "PyTorch",
-    "Machine Learning Engineer Chennai",
+    "IIT Madras Data Science",
+    "SIH Finalist",
+    "AI Engineer Chennai",
   ],
-  dateCreated: "2025-12-26", // Date when you started building this portfolio
+  dateCreated: "2025-12-26",
 };

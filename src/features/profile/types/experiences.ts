@@ -30,6 +30,8 @@ export type ExperiencePosition = {
 export type Experience = {
   id: string;
   companyName: string;
+  /** Public company website linked from the experience heading. */
+  companyUrl?: string;
   /** URL to the company logo (absolute URL or path under /public). */
   companyLogo?: string;
   /** Roles held at this company; keep newest first for display. */

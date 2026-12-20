@@ -10,10 +10,10 @@ export const CERTIFICATIONS: Certification[] = [
     credentialURL: "#",
   },
   {
-    title: "Presidio Certificate",
+    title: "Presidio Internship Certificate",
     issuer: "Presidio",
     certificateImageURL: "/images/certifications/presidio.webp",
-    issueDate: "2024-01-01",
+    issueDate: "2025-11-12",
     credentialID: "",
     credentialURL: "#",
   },

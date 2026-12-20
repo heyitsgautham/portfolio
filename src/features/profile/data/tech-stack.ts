@@ -21,6 +21,18 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Languages"],
   },
   {
+    key: "sql",
+    title: "SQL",
+    href: "https://www.postgresql.org/docs/current/sql.html",
+    categories: ["Languages"],
+  },
+  {
+    key: "rust",
+    title: "Rust",
+    href: "https://www.rust-lang.org/",
+    categories: ["Languages"],
+  },
+  {
     key: "java",
     title: "Java",
     href: "https://www.java.com/",
@@ -33,23 +45,59 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Languages"],
   },
 
-  // ── B. AI & Data ─────────────────────────────────────────────────────────────
+  // ── B. AI, Voice & Data ──────────────────────────────────────────────────────
   {
-    key: "tensorflow",
-    title: "TensorFlow",
-    href: "https://www.tensorflow.org/",
+    key: "openai",
+    title: "OpenAI",
+    href: "https://openai.com/",
     categories: ["AI & Data"],
   },
   {
-    key: "opencv",
-    title: "OpenCV",
-    href: "https://opencv.org/",
+    key: "claude",
+    title: "Claude",
+    href: "https://www.anthropic.com/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "vapi",
+    title: "Vapi",
+    href: "https://vapi.ai/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "twilio",
+    title: "Twilio",
+    href: "https://www.twilio.com/",
     categories: ["AI & Data"],
   },
   {
     key: "pytorch",
     title: "PyTorch",
     href: "https://pytorch.org/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "huggingface",
+    title: "Hugging Face",
+    href: "https://huggingface.co/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "mcp",
+    title: "MCP",
+    href: "https://modelcontextprotocol.io/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "chromadb",
+    title: "ChromaDB",
+    href: "https://www.trychroma.com/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "duckdb",
+    title: "DuckDB",
+    href: "https://duckdb.org/",
     categories: ["AI & Data"],
   },
   {
@@ -71,9 +119,9 @@ export const TECH_STACK: TechStack[] = [
     categories: ["AI & Data"],
   },
   {
-    key: "mcp",
-    title: "MCP",
-    href: "https://modelcontextprotocol.io/",
+    key: "opencv",
+    title: "OpenCV",
+    href: "https://opencv.org/",
     categories: ["AI & Data"],
   },
   {
@@ -83,7 +131,7 @@ export const TECH_STACK: TechStack[] = [
     categories: ["AI & Data"],
   },
 
-  // ── C. App Development ───────────────────────────────────────────────────────
+  // ── C. Frontend & App Development ────────────────────────────────────────────
   {
     key: "react",
     title: "React",
@@ -98,15 +146,9 @@ export const TECH_STACK: TechStack[] = [
     theme: true,
   },
   {
-    key: "reactnative",
-    title: "React Native",
-    href: "https://reactnative.dev/",
-    categories: ["App Development"],
-  },
-  {
-    key: "tauri",
-    title: "Tauri",
-    href: "https://tauri.app/",
+    key: "reactquery",
+    title: "TanStack Query",
+    href: "https://tanstack.com/query",
     categories: ["App Development"],
   },
   {
@@ -116,15 +158,15 @@ export const TECH_STACK: TechStack[] = [
     categories: ["App Development"],
   },
   {
-    key: "mui",
-    title: "Material UI",
-    href: "https://mui.com/",
+    key: "tauri",
+    title: "Tauri",
+    href: "https://tauri.app/",
     categories: ["App Development"],
   },
   {
-    key: "redux",
-    title: "Redux",
-    href: "https://redux.js.org/",
+    key: "playwright",
+    title: "Playwright",
+    href: "https://playwright.dev/",
     categories: ["App Development"],
   },
   {
@@ -136,21 +178,75 @@ export const TECH_STACK: TechStack[] = [
 
   // ── D. Backend & Infrastructure ──────────────────────────────────────────────
   {
+    key: "fastapi",
+    title: "FastAPI",
+    href: "https://fastapi.tiangolo.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "django",
+    title: "Django",
+    href: "https://www.djangoproject.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "temporal",
+    title: "Temporal",
+    href: "https://temporal.io/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "sqlalchemy",
+    title: "SQLAlchemy",
+    href: "https://www.sqlalchemy.org/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "pydantic",
+    title: "Pydantic",
+    href: "https://docs.pydantic.dev/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "nodejs",
+    title: "Node.js",
+    href: "https://nodejs.org/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "express",
+    title: "Express.js",
+    href: "https://expressjs.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "flask",
+    title: "Flask",
+    href: "https://flask.palletsprojects.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "postgresql",
+    title: "PostgreSQL",
+    href: "https://www.postgresql.org/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "redis",
+    title: "Redis",
+    href: "https://redis.io/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "resend",
+    title: "Resend",
+    href: "https://resend.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
     key: "aws",
     title: "AWS",
     href: "https://aws.amazon.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "google-cloud",
-    title: "Google Cloud",
-    href: "https://cloud.google.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "firebase",
-    title: "Firebase",
-    href: "https://firebase.google.com/",
     categories: ["Backend & Infrastructure"],
   },
   {
@@ -166,9 +262,21 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Backend & Infrastructure"],
   },
   {
-    key: "kubernetes",
-    title: "Kubernetes",
-    href: "https://kubernetes.io/",
+    key: "google-cloud",
+    title: "Google Cloud",
+    href: "https://cloud.google.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "githubactions",
+    title: "GitHub Actions",
+    href: "https://github.com/features/actions",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "pytest",
+    title: "pytest",
+    href: "https://docs.pytest.org/",
     categories: ["Backend & Infrastructure"],
   },
   {
@@ -177,84 +285,6 @@ export const TECH_STACK: TechStack[] = [
     href: "https://www.linux.org/",
     categories: ["Backend & Infrastructure"],
     theme: true,
-  },
-  {
-    key: "n8n",
-    title: "n8n",
-    href: "https://n8n.io/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "nodejs",
-    title: "Node.js",
-    href: "https://nodejs.org/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "fastapi",
-    title: "FastAPI",
-    href: "https://fastapi.tiangolo.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "flask",
-    title: "Flask",
-    href: "https://flask.palletsprojects.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "express",
-    title: "Express.js",
-    href: "https://expressjs.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "graphql",
-    title: "GraphQL",
-    href: "https://graphql.org/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "postgresql",
-    title: "PostgreSQL",
-    href: "https://www.postgresql.org/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "mysql",
-    title: "MySQL",
-    href: "https://www.mysql.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "mongodb",
-    title: "MongoDB",
-    href: "https://www.mongodb.com/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "redis",
-    title: "Redis",
-    href: "https://redis.io/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "prisma",
-    title: "Prisma",
-    href: "https://www.prisma.io/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "swagger",
-    title: "Swagger",
-    href: "https://swagger.io/",
-    categories: ["Backend & Infrastructure"],
-  },
-  {
-    key: "stripe",
-    title: "Stripe",
-    href: "https://stripe.com/",
-    categories: ["Backend & Infrastructure"],
   },
   {
     key: "git",

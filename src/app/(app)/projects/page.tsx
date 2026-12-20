@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CollectionPage, WithContext } from "schema-dts";
 
 import { SITE_INFO } from "@/config/site";
-import { ProjectGalleryCard } from "@/features/profile/components/projects/project-gallery-card";
+import { ProjectsGallery } from "@/features/profile/components/projects/projects-gallery";
 import { PROJECTS } from "@/features/profile/data/projects";
 
 export const metadata: Metadata = {
@@ -48,15 +48,15 @@ export default function ProjectsPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mb-12">
+      <div className="mb-8 space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+        <p className="text-sm text-muted-foreground">
+          Production tools, conversational AI systems, cloud architectures, and
+          verification engines.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
-          <ProjectGalleryCard key={project.id} project={project} />
-        ))}
-      </div>
+      <ProjectsGallery projects={PROJECTS} />
     </div>
   );
 }

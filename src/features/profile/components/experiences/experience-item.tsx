@@ -30,7 +30,18 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         <div className="flex-1 space-y-4 pt-1">
           <div className="flex items-center gap-3">
             <h3 className="text-xl leading-tight font-semibold">
-              {experience.companyName}
+              {experience.companyUrl ? (
+                <a
+                  href={experience.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  {experience.companyName}
+                </a>
+              ) : (
+                experience.companyName
+              )}
             </h3>
 
             {experience.isCurrentEmployer && (

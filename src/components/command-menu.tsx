@@ -15,7 +15,7 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import {
@@ -51,14 +51,19 @@ type CommandLinkItem = {
 
 const MENU_LINKS: CommandLinkItem[] = [
   {
-    title: "Portfolio", // Replace with your portfolio name
+    title: "Portfolio",
     href: "/",
     icon: GKMark,
   },
   {
-    title: "Components",
-    href: "/components",
-    icon: Icons.react,
+    title: "Projects",
+    href: "/projects",
+    icon: Icons.project,
+  },
+  {
+    title: "Resume",
+    href: "/resume",
+    icon: LetterTextIcon,
   },
 ];
 
@@ -109,7 +114,8 @@ const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
   openInNewTab: true,
 }));
 
-export function CommandMenu({ posts }: { posts: Post[] }) {
+export function CommandMenu(_props: { posts?: Post[] }) {
+  void _props;
   const router = useRouter();
 
   const { setTheme, resolvedTheme } = useTheme();
@@ -173,14 +179,6 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
     [playClick, setTheme]
   );
 
-  const componentLinks = useMemo(
-    () =>
-      posts
-        .filter((post) => post.metadata?.category === "components")
-        .map(postToCommandLinkItem),
-    [posts]
-  );
-
   return (
     <>
       <Button
@@ -229,17 +227,8 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
           <CommandSeparator />
 
           <CommandLinkGroup
-            heading="Portfolio" // Replace with your portfolio name
+            heading="Portfolio"
             links={PORTFOLIO_LINKS}
-            onLinkSelect={handleOpenLink}
-          />
-
-          <CommandSeparator />
-
-          <CommandLinkGroup
-            heading="Components"
-            links={componentLinks}
-            fallbackIcon={Icons.react}
             onLinkSelect={handleOpenLink}
           />
 
@@ -441,12 +430,4 @@ function CommandMenuKbd({ className, ...props }: React.ComponentProps<"kbd">) {
       {...props}
     />
   );
-}
-
-function postToCommandLinkItem(post: Post): CommandLinkItem {
-  return {
-    title: post.metadata.title,
-    href: `/components/${post.slug}`,
-    keywords: ["component"],
-  };
 }

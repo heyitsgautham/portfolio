@@ -85,6 +85,7 @@ export function ExperiencePositionItem({
 
                   const blocks: Array<
                     | { type: "heading"; text: string }
+                    | { type: "paragraph"; text: string }
                     | { type: "bullets"; items: string[][] }
                   > = [];
 
@@ -95,24 +96,20 @@ export function ExperiencePositionItem({
                     const headingMatch = trimmed.match(/^\*\*(.+?)\*\*$/);
 
                     if (headingMatch) {
-                      // Flush any accumulated bullets
                       if (currentBullets.length > 0) {
                         blocks.push({ type: "bullets", items: currentBullets });
                         currentBullets = [];
                       }
                       blocks.push({ type: "heading", text: headingMatch[1] });
                     } else if (trimmed.startsWith("- ")) {
-                      // New bullet point
                       currentBullets.push([trimmed.substring(2).trim()]);
+                    } else if (currentBullets.length > 0) {
+                      currentBullets[currentBullets.length - 1].push(trimmed);
                     } else {
-                      // Continuation line (Shift+Enter): append to last bullet
-                      if (currentBullets.length > 0) {
-                        currentBullets[currentBullets.length - 1].push(trimmed);
-                      }
+                      blocks.push({ type: "paragraph", text: trimmed });
                     }
                   }
 
-                  // Flush remaining bullets
                   if (currentBullets.length > 0) {
                     blocks.push({ type: "bullets", items: currentBullets });
                   }
@@ -122,7 +119,18 @@ export function ExperiencePositionItem({
                       return (
                         <p
                           key={i}
-                          className="!mt-3 !mb-1.5 text-sm font-semibold text-foreground first:!mt-0"
+                          className="!mt-4 !mb-1.5 text-sm font-semibold text-foreground first:!mt-0"
+                        >
+                          {block.text}
+                        </p>
+                      );
+                    }
+
+                    if (block.type === "paragraph") {
+                      return (
+                        <p
+                          key={i}
+                          className="!mt-2 !mb-2 text-sm leading-relaxed text-muted-foreground first:!mt-0"
                         >
                           {block.text}
                         </p>

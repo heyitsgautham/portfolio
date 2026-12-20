@@ -2,7 +2,11 @@ import { CERTIFICATIONS } from "@/features/profile/data/certifications";
 
 const content = `# Certifications
 
-${CERTIFICATIONS.map((item) => `- [${item.title}](${item.credentialURL})`).join("\n")}
+${CERTIFICATIONS.map((item) =>
+  item.credentialURL && item.credentialURL !== "#"
+    ? `- [${item.title}](${item.credentialURL}) (${item.issuer})`
+    : `- ${item.title} (${item.issuer})`
+).join("\n")}
 `;
 
 export const dynamic = "force-static";

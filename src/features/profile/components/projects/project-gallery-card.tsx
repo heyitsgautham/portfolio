@@ -1,38 +1,56 @@
 "use client";
 
+import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { getIcon } from "@/components/icons";
 import { Tag } from "@/components/ui/tag";
-import { SimpleTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import { TECH_STACK } from "../../data/tech-stack";
 import type { Project } from "../../types/projects";
 
-/**
- * Converts a "MM.YYYY" date string to a display format like "September 01, 2025".
- */
-function formatDate(dateStr: string): string {
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function formatMonthYear(dateStr: string): string {
+  if (dateStr === "Present") return "Present";
   const [month, year] = dateStr.split(".");
   const monthIdx = parseInt(month, 10) - 1;
-  return `${months[monthIdx]} 01, ${year}`;
+  if (Number.isNaN(monthIdx) || !SHORT_MONTHS[monthIdx] || !year) {
+    return dateStr;
+  }
+  return `${SHORT_MONTHS[monthIdx]} ${year}`;
+}
+
+function formatPeriod(period: Project["period"]): string {
+  const start = formatMonthYear(period.start);
+  if (!period.end) return start;
+  if (period.end === "Present") return `${start} – Present`;
+
+  const [startMonth, startYear] = period.start.split(".");
+  const [endMonth, endYear] = period.end.split(".");
+  const end = formatMonthYear(period.end);
+
+  if (startYear && endYear && startYear === endYear && startMonth !== endMonth) {
+    const sm = SHORT_MONTHS[parseInt(startMonth, 10) - 1];
+    return sm ? `${sm} – ${end}` : `${start} – ${end}`;
+  }
+  return `${start} – ${end}`;
 }
 
 export function ProjectGalleryCard({
@@ -42,7 +60,7 @@ export function ProjectGalleryCard({
   project: Project;
   className?: string;
 }) {
-  const formattedDate = formatDate(project.period.start);
+  const formattedPeriod = formatPeriod(project.period);
   const summaryText = project.summary;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -56,7 +74,6 @@ export function ProjectGalleryCard({
     const children = Array.from(container.children) as HTMLElement[];
     if (children.length === 0) return;
 
-    // Make all tags visible for measurement (they may have `hidden` from previous renders)
     children.forEach((c) => {
       c.style.display = "";
       c.classList.remove("hidden");
@@ -67,12 +84,12 @@ export function ProjectGalleryCard({
 
     const firstTop = firstChild.offsetTop;
     const lineHeight = firstChild.offsetHeight;
-    const gap = 6; // flex gap tolerance
-    const maxBottom = firstTop + lineHeight * 2 + gap; // strictly 2 rows
+    const gap = 6;
+    const maxBottom = firstTop + lineHeight * 2 + gap;
 
     let count = 0;
     for (const child of children) {
-      if (child.dataset.overflow) continue; // skip the +N badge
+      if (child.dataset.overflow) continue;
       if (child.offsetTop + child.offsetHeight <= maxBottom) {
         count++;
       } else {
@@ -80,7 +97,6 @@ export function ProjectGalleryCard({
       }
     }
 
-    // Reserve space for the +N badge if there are remaining items
     const remaining = project.skills.length - count;
     if (remaining > 0 && count > 0) {
       count = Math.max(1, count - 1);
@@ -90,7 +106,6 @@ export function ProjectGalleryCard({
     setMeasured(true);
   }, [project.skills.length]);
 
-  // useLayoutEffect runs synchronously before paint — prevents layout flash
   useLayoutEffect(() => {
     computeVisible();
 
@@ -101,34 +116,15 @@ export function ProjectGalleryCard({
 
   const remaining = project.skills.length - visibleCount;
 
-  const router = useRouter();
-
-  const handleCardClick = useCallback(
-    (e: React.MouseEvent) => {
-      // Don't navigate if the user clicked an inner link (tech icon <a>)
-      if ((e.target as HTMLElement).closest("a")) return;
-      router.push(`/projects/${project.slug}`);
-    },
-    [router, project.slug]
-  );
-
   return (
-    <article
-      role="link"
-      tabIndex={0}
-      onClick={handleCardClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          router.push(`/projects/${project.slug}`);
-        }
-      }}
+    <Link
+      href={`/projects/${project.slug}`}
       className={cn(
-        "group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-lg",
+        "group flex flex-col overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
     >
-      {/* Image / visual placeholder */}
+      {/* Cover image */}
       <div className="relative aspect-video w-full overflow-hidden bg-muted/30">
         {project.image ? (
           <Image
@@ -141,28 +137,35 @@ export function ProjectGalleryCard({
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-muted/20 to-primary/10 transition-all group-hover:from-primary/10 group-hover:to-primary/15" />
         )}
+
+        {project.liveLink && (
+          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
+            Live
+            <ArrowUpRightIcon className="size-3" aria-hidden />
+          </span>
+        )}
       </div>
 
       {/* Content */}
       <div className="flex flex-1 flex-col gap-3 p-4">
-        {/* Title + Date */}
+        {/* Title + Period */}
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="truncate font-mono text-base font-semibold">
             {project.title.split(" - ")[0]}
           </h3>
-          <time className="shrink-0 font-mono text-sm whitespace-nowrap text-muted-foreground">
-            {formattedDate}
+          <time className="shrink-0 font-mono text-xs whitespace-nowrap text-muted-foreground">
+            {formattedPeriod}
           </time>
         </div>
 
         {/* Summary */}
         {summaryText && (
-          <p className="line-clamp-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {summaryText}
           </p>
         )}
 
-        {/* Tech tags — container stays invisible until measured to prevent flash */}
+        {/* Tech tags — static chips (no nested interactive <a> inside Link) */}
         {project.skills.length > 0 && (
           <div
             ref={containerRef}
@@ -191,20 +194,7 @@ export function ProjectGalleryCard({
                     measured && index >= visibleCount && "hidden"
                   )}
                 >
-                  {icon && techItem?.href ? (
-                    <SimpleTooltip content={`Visit ${displayName} website`}>
-                      <a
-                        href={techItem.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block"
-                      >
-                        {icon}
-                      </a>
-                    </SimpleTooltip>
-                  ) : (
-                    icon
-                  )}
+                  {icon}
                   {displayName}
                 </Tag>
               );
@@ -217,6 +207,6 @@ export function ProjectGalleryCard({
           </div>
         )}
       </div>
-    </article>
+    </Link>
   );
 }
