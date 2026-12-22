@@ -78,7 +78,7 @@ export function ProfileHero() {
                 alt={USER.displayName}
                 fill
                 sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 176px"
-                className="object-cover object-[center_15%]"
+                className="object-cover object-center"
                 priority
               />
 
