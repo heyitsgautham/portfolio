@@ -31,9 +31,9 @@ export const USER: User = {
     },
   ],
   about: `
-Founding full-stack and AI engineer at **Lokam.ai**, a US startup whose voice-AI agents call car-dealership customers for service and sales follow-up. I own production call-quality monitoring, Twilio telephony, customer messaging, and LLM reliability across **FastAPI, PostgreSQL, Temporal, AWS, Terraform, React, and TypeScript**—having shipped 183 merged PRs across the core product, internal eval tooling, and marketing site.
+Founding full-stack and AI engineer at **Lokam.ai**, a US startup whose voice-AI agents call car-dealership customers for service and sales follow-up. I own production call-quality monitoring, Twilio telephony, customer messaging, and LLM reliability across **FastAPI, PostgreSQL, Temporal, AWS, Terraform, React, and TypeScript**, with 183 merged PRs across the core product, internal eval tooling, and marketing site.
 
-Previously interned at **Presidio**, shipping AI resume screening, cloud-native AWS ECS Fargate microservices with Terraform, and real-time analytics engines. Outside work, I build practical software across the stack—from live paid **Apify Store scrapers & an MCP server** and conversational AI honeypots to **Rust NIST 800-88 disk sanitizers**, weather-aware routing apps, and Atlassian Forge tools.
+Previously interned at **Presidio**, shipping AI resume screening, cloud-native AWS ECS Fargate microservices with Terraform, and real-time analytics engines. Outside work, I build practical software across the stack, including live paid **Apify Store scrapers & an MCP server**, conversational AI honeypots, **Rust NIST 800-88 disk sanitizers**, weather-aware routing apps, and Atlassian Forge tools.
 
 Pursuing a dual degree: **BS in Data Science & Applications at IIT Madras (9.1 CGPA)** alongside a **B.Tech in AI & ML at Saveetha Engineering College (8.8 CGPA, 100% merit scholarship)**.
   `,

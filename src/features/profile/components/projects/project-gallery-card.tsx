@@ -165,7 +165,7 @@ export function ProjectGalleryCard({
           </p>
         )}
 
-        {/* Tech tags — static chips (no nested interactive <a> inside Link) */}
+        {/* Tech tags: static chips (no nested interactive <a> inside Link) */}
         {project.skills.length > 0 && (
           <div
             ref={containerRef}

@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // ── Featured 4: Meru Coders — Chandas-AI ────────────────────────────────────
+  // ── Featured 4: Meru Coders (Chandas-AI) ────────────────────────────────────
   {
     id: "meru-coders",
     slug: "meru-coders",
@@ -282,7 +282,7 @@ export const PROJECTS: Project[] = [
     ],
     summary:
       "Live full-stack routing app comparing up to 3 truck routes against checkpoint-ETA weather",
-    description: `Live weather-aware commercial truck routing application comparing up to 3 candidate routes using real-time weather forecasts aligned to each checkpoint's exact ETA—powered by Valhalla, Open-Meteo, and Photon with zero paid API keys.
+    description: `Live weather-aware commercial truck routing application comparing up to 3 candidate routes using real-time weather forecasts aligned to each checkpoint's exact ETA, powered by Valhalla, Open-Meteo, and Photon with zero paid API keys.
 
 **Key Highlights:**
 - Interactive MapLibre GL map with 48-hour departure timeline scrubbing and color-coded weather risk segments
@@ -351,7 +351,7 @@ export const PROJECTS: Project[] = [
     ],
     uniqueFeatures: [
       "3-service containerized architecture (Next.js frontend, User service, Course service) orchestrated with Docker health checks",
-      "Full Terraform IaC provisioning AWS ECS Fargate, Application Load Balancer, and CloudWatch alarms—scanned by Checkov and Trivy",
+      "Full Terraform IaC provisioning AWS ECS Fargate, Application Load Balancer, and CloudWatch alarms, scanned by Checkov and Trivy",
       "Google OAuth 2.0 via NextAuth.js with httpOnly cookie sessions, JWT rotation, and 3-role RBAC (Student, Teacher, Admin)",
       "266 backend Jest integration tests running against live PostgreSQL plus 191 frontend unit/component tests in GitHub Actions",
     ],
@@ -399,7 +399,7 @@ export const PROJECTS: Project[] = [
     ],
     uniqueFeatures: [
       "Evaluates 1,000 Jira issues in 15ms and re-renders 432 timeline bars in 15-47ms with instant KVS draft persistence",
-      "Stages fixes safely in Forge KVS and writes to Jira only on explicit Publish—with zero delete paths and partial-failure recovery",
+      "Stages fixes safely in Forge KVS and writes to Jira only on explicit Publish, with zero delete paths and partial-failure recovery",
       "Bundled IBM Plex font subsets with zero external network egress to retain Atlassian's Runs on Atlassian trust badge",
       "Optional Forge LLM risk summaries with daily per-site caps, prompt caching, and graceful rate-limit handling",
       "18 zero-framework test suites including 40 randomized trials proving fixes never worsen plans and 300 trials verifying arrow routing",

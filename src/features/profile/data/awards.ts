@@ -5,7 +5,7 @@ export const AWARDS: Award[] = [
     title: "Smart India Hackathon 2025 Grand Finale",
     prize: "National Finalist (2nd Place)",
     description:
-      "National finalist at SIH 2025, India's largest government hackathon, building Chandas-AI (Meru Coders) — a multimodal Sanskrit prosody engine over 1,920+ meters and 2,844 RAG documents.",
+      "National finalist at SIH 2025, India's largest government hackathon, building Chandas-AI (Meru Coders), a multimodal Sanskrit prosody engine over 1,920+ meters and 2,844 RAG documents.",
     date: "2025",
     organization: "Ministry of Education, Government of India",
   },

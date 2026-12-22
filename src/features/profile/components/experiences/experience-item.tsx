@@ -9,17 +9,40 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
     <div className="relative pb-8 last:pb-0">
       <div className="flex items-start gap-4">
         <div className="relative flex flex-col items-center">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-background bg-card shadow-lg ring-2 ring-border select-none">
+          <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-background bg-card shadow-lg ring-2 ring-border select-none">
             {experience.companyLogo ? (
-              <Image
-                src={experience.companyLogo}
-                alt={experience.companyName}
-                width={32}
-                height={32}
-                quality={100}
-                className="rounded-full"
-                aria-hidden
-              />
+              experience.companyLogoDark ? (
+                <>
+                  <Image
+                    src={experience.companyLogo}
+                    alt={experience.companyName}
+                    width={40}
+                    height={40}
+                    quality={100}
+                    className="size-full object-cover dark:hidden"
+                    aria-hidden
+                  />
+                  <Image
+                    src={experience.companyLogoDark}
+                    alt={experience.companyName}
+                    width={40}
+                    height={40}
+                    quality={100}
+                    className="hidden size-full object-cover dark:block"
+                    aria-hidden
+                  />
+                </>
+              ) : (
+                <Image
+                  src={experience.companyLogo}
+                  alt={experience.companyName}
+                  width={32}
+                  height={32}
+                  quality={100}
+                  className="rounded-full"
+                  aria-hidden
+                />
+              )
             ) : (
               <span className="flex size-3 rounded-full bg-muted-foreground" />
             )}

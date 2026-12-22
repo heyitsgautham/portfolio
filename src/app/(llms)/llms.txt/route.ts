@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const content = `# gauthamkrishna.dev
 
-> Portfolio of Gautham Krishna S — Founding Full-Stack & AI Engineer at Lokam.ai.
+> Portfolio of Gautham Krishna S, Founding Full-Stack & AI Engineer at Lokam.ai.
 
 - [About](${SITE_INFO.url}/about.md): Background, tech stack, and contact links.
 - [Experience](${SITE_INFO.url}/experience.md): Production engineering impact at Lokam.ai and Presidio.

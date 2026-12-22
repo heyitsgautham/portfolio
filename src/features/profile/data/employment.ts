@@ -5,6 +5,7 @@ export const LOKAM_EMPLOYMENT = {
   companyName: "Lokam.ai",
   companyUrl: "https://lokam.ai",
   companyLogo: "/images/companies/lokam-logo.svg",
+  companyLogoDark: "/images/companies/lokam-logo-dark.svg",
   positions: [
     {
       id: "lokam-software-engineer",
@@ -74,7 +75,7 @@ Joined Lokam.ai as a founding engineering intern and converted to full-time Soft
         "pytest",
         "GitHub Actions",
       ],
-      isExpanded: false,
+      isExpanded: true,
     },
   ],
   isCurrentEmployer: true,
@@ -113,7 +114,7 @@ export const PRESIDIO_EMPLOYMENT = {
         "Terraform",
         "Docker",
       ],
-      isExpanded: false,
+      isExpanded: true,
     },
   ],
   isCurrentEmployer: false,

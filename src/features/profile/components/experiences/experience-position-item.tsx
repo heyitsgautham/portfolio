@@ -1,4 +1,3 @@
-import { InfinityIcon } from "lucide-react";
 import React from "react";
 
 import { getIcon } from "@/components/icons";
@@ -16,57 +15,77 @@ import { TECH_STACK } from "../../data/tech-stack";
 import type { ExperiencePosition } from "../../types/experiences";
 import { ExperienceIcon } from "./experience-position-icon";
 
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function formatMonthYear(dateStr: string): string {
+  const [month, year] = dateStr.split(".");
+  const monthIdx = parseInt(month, 10) - 1;
+  if (Number.isNaN(monthIdx) || !SHORT_MONTHS[monthIdx] || !year) {
+    return dateStr;
+  }
+  return `${SHORT_MONTHS[monthIdx]} ${year}`;
+}
+
+function formatEmploymentPeriod(
+  period: ExperiencePosition["employmentPeriod"]
+): string {
+  const start = formatMonthYear(period.start);
+  const end = period.end ? formatMonthYear(period.end) : "Present";
+  return `${start} - ${end}`;
+}
+
 export function ExperiencePositionItem({
   position,
 }: {
   position: ExperiencePosition;
 }) {
-  const { start, end } = position.employmentPeriod;
-  const isOngoing = !end;
+  const periodLabel = formatEmploymentPeriod(position.employmentPeriod);
 
   return (
     <CollapsibleWithContext defaultOpen={position.isExpanded} asChild>
       <div className="relative rounded-lg border border-border/50 bg-card/50 backdrop-blur-sm transition-all hover:border-border hover:bg-card hover:shadow-md">
         <CollapsibleTrigger className="block w-full text-left transition-colors select-none">
-          <div className="flex items-start gap-4 p-4">
-            <div className="flex flex-col items-center gap-2 pt-1">
-              <div
-                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-2 ring-primary/20"
-                aria-hidden
-              >
-                <ExperienceIcon className="size-5" icon={position.icon} />
-              </div>
-              <div className="flex flex-col items-center gap-0.5 text-xs text-muted-foreground">
-                <span className="font-mono">{start}</span>
-                <span className="font-mono">-</span>
-                {isOngoing ? (
-                  <>
-                    <InfinityIcon
-                      className="size-4 translate-y-[0.5px]"
-                      aria-hidden
-                    />
-                    <span className="sr-only">Present</span>
-                  </>
-                ) : (
-                  <span className="font-mono">{end}</span>
-                )}
-              </div>
+          <div className="flex items-start gap-3.5 p-4 sm:items-center">
+            <div
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-2 ring-primary/20"
+              aria-hidden
+            >
+              <ExperienceIcon className="size-5" icon={position.icon} />
             </div>
 
-            <div className="flex-1 space-y-1 pt-1">
-              <h4 className="leading-tight font-semibold text-balance">
-                {position.title}
-              </h4>
+            <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div className="min-w-0 space-y-0.5">
+                <h4 className="leading-tight font-semibold text-balance">
+                  {position.title}
+                </h4>
 
-              {position.employmentType && (
-                <p className="text-sm text-muted-foreground">
-                  {position.employmentType}
-                </p>
-              )}
+                {position.employmentType && (
+                  <p className="text-sm text-muted-foreground">
+                    {position.employmentType}
+                  </p>
+                )}
+              </div>
+
+              <time className="inline-flex w-fit shrink-0 items-center rounded-full border border-border/60 bg-muted/50 px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground">
+                {periodLabel}
+              </time>
             </div>
 
             <div
-              className="shrink-0 pt-1 text-muted-foreground [&_svg]:size-4"
+              className="shrink-0 pt-1 text-muted-foreground sm:pt-0 [&_svg]:size-4"
               aria-hidden
             >
               <CollapsibleChevronsIcon />

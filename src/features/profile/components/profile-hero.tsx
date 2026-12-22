@@ -117,7 +117,7 @@ export function ProfileHero() {
 
         <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           I build production voice-AI pipelines, reliable backend systems, and
-          full-stack developer tools—from FastAPI, PostgreSQL, and Temporal to
+          full-stack developer tools across FastAPI, PostgreSQL, Temporal,
           Twilio, Vapi, and Next.js.
         </p>
 
