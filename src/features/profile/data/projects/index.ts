@@ -14,14 +14,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://github.com/heyitsgautham/sticky-net",
     liveLink: "https://stickynet-ai.web.app",
-    skills: [
-      "Python",
-      "FastAPI",
-      "React",
-      "Google Cloud",
-      "Docker",
-      "pytest",
-    ],
+    skills: ["Python", "FastAPI", "React", "Google Cloud", "Docker", "pytest"],
     summary:
       "Multi-turn AI honeypot that detects scams, engages attackers, and extracts actionable intel",
     description: `Autonomous AI honeypot system that detects scam messages, engages scammers across multi-turn conversations, and extracts actionable intelligence (bank accounts, UPI IDs, phone numbers, phishing URLs) on Google Cloud Run.
@@ -47,10 +40,19 @@ export const PROJECTS: Project[] = [
       "Verified by ~450 offline pytest tests using strict LLM fakes to guarantee deterministic pipeline behavior",
     ],
     techStackDetail: [
-      { label: "Frontend", items: "React 19, Tailwind CSS, shadcn/ui, Framer Motion" },
+      {
+        label: "Frontend",
+        items: "React 19, Tailwind CSS, shadcn/ui, Framer Motion",
+      },
       { label: "Backend", items: "FastAPI, Python 3.11+, Pydantic" },
-      { label: "AI/ML", items: "Gemini Flash, Regex Pre-filter, Multi-turn Agent Policy" },
-      { label: "Infrastructure", items: "Google Cloud Run, Docker, Firestore, pytest" },
+      {
+        label: "AI/ML",
+        items: "Gemini Flash, Regex Pre-filter, Multi-turn Agent Policy",
+      },
+      {
+        label: "Infrastructure",
+        items: "Google Cloud Run, Docker, Firestore, pytest",
+      },
     ],
   },
 
@@ -67,13 +69,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://apify.com/heyitsgautham",
     liveLink: "https://apify.com/heyitsgautham",
-    skills: [
-      "Python",
-      "MCP",
-      "Docker",
-      "GitHub Actions",
-      "pytest",
-    ],
+    skills: ["Python", "MCP", "Docker", "GitHub Actions", "pytest"],
     summary:
       "17 live paid data-extraction actors on Apify Store plus an MCP server for AI agents",
     description: `Suite of 17 live paid data-extraction actors published on the Apify Store (Workday jobs, Trustpilot, Capterra, YouTube bulk transcripts, Booking, Etsy, Google Trends, TripAdvisor, and more) plus a hosted Video Transcripts MCP server for AI agents.
@@ -99,9 +95,19 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Core", items: "Python 3.12, httpx, Pydantic, Apify SDK" },
-      { label: "AI & Protocols", items: "Model Context Protocol (MCP), Vertex Gemini Audio STT" },
-      { label: "Testing & CI", items: "pytest, offline HTTP mocking, mypy, Docker, GitHub Actions" },
-      { label: "Distribution", items: "Apify Store (17 live actors), 8 public Python/curl companion repos" },
+      {
+        label: "AI & Protocols",
+        items: "Model Context Protocol (MCP), Vertex Gemini Audio STT",
+      },
+      {
+        label: "Testing & CI",
+        items: "pytest, offline HTTP mocking, mypy, Docker, GitHub Actions",
+      },
+      {
+        label: "Distribution",
+        items:
+          "Apify Store (17 live actors), 8 public Python/curl companion repos",
+      },
     ],
   },
 
@@ -152,9 +158,18 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Frontend", items: "React 19, TypeScript, Material UI, Vite" },
-      { label: "Backend", items: "FastAPI, Python 3.11+, SQLAlchemy, Pydantic" },
-      { label: "AI/ML", items: "Google Gemini 2.5, ChromaDB, sentence-transformers, PyMuPDF" },
-      { label: "Database & Cloud", items: "PostgreSQL, AWS S3, Docker Compose" },
+      {
+        label: "Backend",
+        items: "FastAPI, Python 3.11+, SQLAlchemy, Pydantic",
+      },
+      {
+        label: "AI/ML",
+        items: "Google Gemini 2.5, ChromaDB, sentence-transformers, PyMuPDF",
+      },
+      {
+        label: "Database & Cloud",
+        items: "PostgreSQL, AWS S3, Docker Compose",
+      },
     ],
   },
 
@@ -170,14 +185,7 @@ export const PROJECTS: Project[] = [
       end: "12.2025",
     },
     link: "https://github.com/heyitsgautham/meru-coders",
-    skills: [
-      "Python",
-      "Flask",
-      "FastAPI",
-      "React",
-      "ChromaDB",
-      "Docker",
-    ],
+    skills: ["Python", "Flask", "FastAPI", "React", "ChromaDB", "Docker"],
     summary:
       "SIH '25 Grand Finale (2nd place) multimodal Sanskrit meter analyzer with OCR, speech & RAG",
     description: `Multimodal Sanskrit prosody (Chandas) identification and learning platform built for the Smart India Hackathon 2025 Grand Finale (2nd Place).
@@ -204,8 +212,15 @@ export const PROJECTS: Project[] = [
     techStackDetail: [
       { label: "Frontend", items: "React, Vite, WebSockets" },
       { label: "Backend", items: "Python, Flask, FastAPI" },
-      { label: "AI/ML & OCR", items: "ChromaDB RAG, Google Gemini, Tesseract OCR, Google Vision, STT/TTS" },
-      { label: "Database & CI", items: "Supabase (PostgreSQL + Auth), 109 test files, GitHub Actions" },
+      {
+        label: "AI/ML & OCR",
+        items:
+          "ChromaDB RAG, Google Gemini, Tesseract OCR, Google Vision, STT/TTS",
+      },
+      {
+        label: "Database & CI",
+        items: "Supabase (PostgreSQL + Auth), 109 test files, GitHub Actions",
+      },
     ],
   },
 
@@ -221,14 +236,7 @@ export const PROJECTS: Project[] = [
       end: "12.2025",
     },
     link: "https://github.com/heyitsgautham/erase-sure",
-    skills: [
-      "Rust",
-      "Tauri",
-      "Python",
-      "FastAPI",
-      "React",
-      "Docker",
-    ],
+    skills: ["Rust", "Tauri", "Python", "FastAPI", "React", "Docker"],
     summary:
       "Rust CLI & Tauri desktop tool for NIST 800-88 disk wiping with Ed25519 verification certs",
     description: `Cross-platform NIST SP 800-88 compliant disk sanitization engine written in Rust with a Tauri desktop app, FastAPI verification portal, and Ed25519 cryptographically signed wipe certificates.
@@ -253,10 +261,20 @@ export const PROJECTS: Project[] = [
       "81 test files across Rust and Python enforcing a 70% coverage floor in GitHub Actions",
     ],
     techStackDetail: [
-      { label: "Core Engine", items: "Rust, nvme-cli, hdparm, Ed25519 cryptography" },
+      {
+        label: "Core Engine",
+        items: "Rust, nvme-cli, hdparm, Ed25519 cryptography",
+      },
       { label: "Desktop App", items: "Tauri, React, TypeScript" },
-      { label: "Verification API", items: "FastAPI, Python, PDF/QR certificate generation" },
-      { label: "Testing & CI", items: "Cargo test, pytest, fake CommandRunner, unprivileged Docker, GitHub Actions" },
+      {
+        label: "Verification API",
+        items: "FastAPI, Python, PDF/QR certificate generation",
+      },
+      {
+        label: "Testing & CI",
+        items:
+          "Cargo test, pytest, fake CommandRunner, unprivileged Docker, GitHub Actions",
+      },
     ],
   },
 
@@ -304,10 +322,22 @@ export const PROJECTS: Project[] = [
       "25 test files across pytest, Vitest, and Playwright E2E validating risk-band boundary conditions in GitHub Actions",
     ],
     techStackDetail: [
-      { label: "Frontend", items: "React, TypeScript, MapLibre GL, Material UI, Vitest" },
-      { label: "Backend", items: "Python, Django REST Framework, OpenAPI codegen" },
-      { label: "Geo & Weather", items: "Valhalla Routing, Open-Meteo Forecasts, Photon Geocoding" },
-      { label: "Testing & Deploy", items: "pytest, Vitest, Playwright E2E, GitHub Actions, Vercel" },
+      {
+        label: "Frontend",
+        items: "React, TypeScript, MapLibre GL, Material UI, Vitest",
+      },
+      {
+        label: "Backend",
+        items: "Python, Django REST Framework, OpenAPI codegen",
+      },
+      {
+        label: "Geo & Weather",
+        items: "Valhalla Routing, Open-Meteo Forecasts, Photon Geocoding",
+      },
+      {
+        label: "Testing & Deploy",
+        items: "pytest, Vitest, Playwright E2E, GitHub Actions, Vercel",
+      },
     ],
   },
 
@@ -359,7 +389,11 @@ export const PROJECTS: Project[] = [
       { label: "Frontend", items: "Next.js 14, React, TypeScript, Recharts" },
       { label: "Backend", items: "Node.js 20, Express, TypeScript, Swagger" },
       { label: "Database", items: "PostgreSQL 16" },
-      { label: "Cloud & CI", items: "AWS ECS Fargate, Terraform, Checkov, Trivy, Docker, GitHub Actions" },
+      {
+        label: "Cloud & CI",
+        items:
+          "AWS ECS Fargate, Terraform, Checkov, Trivy, Docker, GitHub Actions",
+      },
     ],
   },
 
@@ -376,11 +410,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://gauthamkrishna.dev/delivery-risk/docs.html",
     liveLink: "https://gauthamkrishna.dev/delivery-risk/docs.html",
-    skills: [
-      "JavaScript",
-      "TypeScript",
-      "Node.js",
-    ],
+    skills: ["JavaScript", "TypeScript", "Node.js"],
     summary:
       "Atlassian Forge Jira app detecting impossible cross-project dependencies & ranking blast radius",
     description: `Published Atlassian Forge app for Jira that detects cross-project blocking dependencies that are already impossible, ranks them by blast radius, and lets delivery leads stage and publish conflict-free date fixes.
@@ -405,10 +435,25 @@ export const PROJECTS: Project[] = [
       "18 zero-framework test suites including 40 randomized trials proving fixes never worsen plans and 300 trials verifying arrow routing",
     ],
     techStackDetail: [
-      { label: "Platform", items: "Atlassian Forge (Global Page, Project Page, Forge KVS, Forge LLM)" },
-      { label: "Engine", items: "JavaScript ESM, Graph/Cycle Detection, Blast-Radius Ranking" },
-      { label: "UI & Design", items: "Custom SVG Timeline, Air-Traffic Strip Board, Bundled IBM Plex Fonts" },
-      { label: "Quality", items: "18 automated test suites, scope-drift audit, contrast & render checkers" },
+      {
+        label: "Platform",
+        items:
+          "Atlassian Forge (Global Page, Project Page, Forge KVS, Forge LLM)",
+      },
+      {
+        label: "Engine",
+        items: "JavaScript ESM, Graph/Cycle Detection, Blast-Radius Ranking",
+      },
+      {
+        label: "UI & Design",
+        items:
+          "Custom SVG Timeline, Air-Traffic Strip Board, Bundled IBM Plex Fonts",
+      },
+      {
+        label: "Quality",
+        items:
+          "18 automated test suites, scope-drift audit, contrast & render checkers",
+      },
     ],
   },
 
@@ -425,12 +470,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://github.com/heyitsgautham/dl-genai-project-25-t3",
     liveLink: "https://huggingface.co/heyitsgautham/emotion-ensemble-distilled",
-    skills: [
-      "Python",
-      "PyTorch",
-      "Hugging Face",
-      "Jupyter",
-    ],
+    skills: ["Python", "PyTorch", "Hugging Face", "Jupyter"],
     summary:
       "7th of ~200 on Kaggle private LB (0.898 Macro F1) with 10-model ensemble distilled 15GB -> 780MB",
     description: `IIT Madras DL & GenAI Kaggle competition solution ranking 7th of ~200 on the private leaderboard (0.898 Macro F1) using a 10-model DeBERTa-v3 and RoBERTa ensemble distilled into a compact production student model on Hugging Face.
@@ -454,9 +494,19 @@ export const PROJECTS: Project[] = [
       "Published distilled weights publicly on Hugging Face Hub for fast single-model inference",
     ],
     techStackDetail: [
-      { label: "Deep Learning", items: "PyTorch, Hugging Face Transformers, DeBERTa-v3, RoBERTa" },
-      { label: "Optimization", items: "Knowledge Distillation, Out-of-Fold Ensembling, Threshold Tuning" },
-      { label: "Tracking & Hosting", items: "Weights & Biases, Hugging Face Hub, Gradio" },
+      {
+        label: "Deep Learning",
+        items: "PyTorch, Hugging Face Transformers, DeBERTa-v3, RoBERTa",
+      },
+      {
+        label: "Optimization",
+        items:
+          "Knowledge Distillation, Out-of-Fold Ensembling, Threshold Tuning",
+      },
+      {
+        label: "Tracking & Hosting",
+        items: "Weights & Biases, Hugging Face Hub, Gradio",
+      },
     ],
   },
 
@@ -472,14 +522,7 @@ export const PROJECTS: Project[] = [
       end: "10.2026",
     },
     link: "https://github.com/heyitsgautham/n-w-i-s",
-    skills: [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "TypeScript",
-      "Docker",
-      "pytest",
-    ],
+    skills: ["Python", "FastAPI", "Next.js", "TypeScript", "Docker", "pytest"],
     summary:
       "OCR & hazard-extraction pipeline verified across 1,759 real Equinor Volve drilling reports",
     description: `Document-ingestion and offset-well hazard-alerting system pairing Tesseract OCR with rule-based and structured extraction over real daily drilling reports.
@@ -504,7 +547,10 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Frontend", items: "Next.js, TypeScript, Tailwind CSS, Vitest" },
-      { label: "Backend & OCR", items: "Python, FastAPI, Tesseract OCR, PyMuPDF" },
+      {
+        label: "Backend & OCR",
+        items: "Python, FastAPI, Tesseract OCR, PyMuPDF",
+      },
       { label: "Testing & Infra", items: "pytest, Docker, GitHub Actions" },
     ],
   },
@@ -521,14 +567,7 @@ export const PROJECTS: Project[] = [
       end: "10.2026",
     },
     link: "https://github.com/heyitsgautham/soc-claim-ledger",
-    skills: [
-      "TypeScript",
-      "Next.js",
-      "Python",
-      "FastAPI",
-      "DuckDB",
-      "Docker",
-    ],
+    skills: ["TypeScript", "Next.js", "Python", "FastAPI", "DuckDB", "Docker"],
     summary:
       "Offline compliance ledger recomputing SOC self-assessments in DuckDB SQL with TS parity",
     description: `Offline-first compliance verification app that recomputes every metric in a Security Operations Center's signed self-assessment directly from raw alert and case records in DuckDB SQL.
@@ -553,8 +592,14 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Frontend", items: "Next.js, TypeScript, React" },
-      { label: "Backend & Data", items: "Python, FastAPI, DuckDB, Apache Parquet" },
-      { label: "Testing & Infra", items: "pytest, Vitest, Docker, offline E2E verification" },
+      {
+        label: "Backend & Data",
+        items: "Python, FastAPI, DuckDB, Apache Parquet",
+      },
+      {
+        label: "Testing & Infra",
+        items: "pytest, Vitest, Docker, offline E2E verification",
+      },
     ],
   },
 
@@ -604,8 +649,15 @@ export const PROJECTS: Project[] = [
     techStackDetail: [
       { label: "Frontend", items: "Next.js, TypeScript, Tailwind CSS" },
       { label: "Backend", items: "Python, FastAPI, DynamoDB" },
-      { label: "AWS & AI", items: "AWS Bedrock (Claude), Cognito, KMS, Lambda, EventBridge, SNS, S3" },
-      { label: "Testing", items: "141 test files, pytest, 80% coverage CI gate" },
+      {
+        label: "AWS & AI",
+        items:
+          "AWS Bedrock (Claude), Cognito, KMS, Lambda, EventBridge, SNS, S3",
+      },
+      {
+        label: "Testing",
+        items: "141 test files, pytest, 80% coverage CI gate",
+      },
     ],
   },
 
@@ -621,13 +673,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://github.com/heyitsgautham/openenv-proj",
     liveLink: "https://huggingface.co/spaces/heyitsgautham/data-cleaning-env",
-    skills: [
-      "Python",
-      "FastAPI",
-      "Docker",
-      "Hugging Face",
-      "pytest",
-    ],
+    skills: ["Python", "FastAPI", "Docker", "Hugging Face", "pytest"],
     summary:
       "Dockerized reset/step RL environment on HF Spaces with deterministic field-level graders",
     description: `Dockerized reinforcement-learning environment for autonomous data-cleaning agents built with a gym-style reset/step FastAPI interface and hosted live on Hugging Face Spaces.
@@ -652,7 +698,10 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Core", items: "Python, OpenEnv, FastAPI" },
-      { label: "Evaluation", items: "Deterministic field-level graders, shaped [0, 1] reward" },
+      {
+        label: "Evaluation",
+        items: "Deterministic field-level graders, shaped [0, 1] reward",
+      },
       { label: "Infra & Tests", items: "Docker, Hugging Face Spaces, pytest" },
     ],
   },
@@ -702,8 +751,14 @@ export const PROJECTS: Project[] = [
     ],
     techStackDetail: [
       { label: "Backend & CLI", items: "Python, FastAPI, Typer, SQLAlchemy" },
-      { label: "Data & Cache", items: "PostgreSQL (Recursive CTEs), Redis (Sliding Windows), Alembic" },
-      { label: "Testing & CI", items: "pytest, Docker Compose, GitHub Actions" },
+      {
+        label: "Data & Cache",
+        items: "PostgreSQL (Recursive CTEs), Redis (Sliding Windows), Alembic",
+      },
+      {
+        label: "Testing & CI",
+        items: "pytest, Docker Compose, GitHub Actions",
+      },
     ],
   },
 ];

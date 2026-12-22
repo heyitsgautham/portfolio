@@ -46,7 +46,12 @@ function formatPeriod(period: Project["period"]): string {
   const [endMonth, endYear] = period.end.split(".");
   const end = formatMonthYear(period.end);
 
-  if (startYear && endYear && startYear === endYear && startMonth !== endMonth) {
+  if (
+    startYear &&
+    endYear &&
+    startYear === endYear &&
+    startMonth !== endMonth
+  ) {
     const sm = SHORT_MONTHS[parseInt(startMonth, 10) - 1];
     return sm ? `${sm} - ${end}` : `${start} - ${end}`;
   }
@@ -120,7 +125,7 @@ export function ProjectGalleryCard({
     <Link
       href={`/projects/${project.slug}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group flex flex-col overflow-hidden rounded-xl border border-border bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:bg-card hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         className
       )}
     >

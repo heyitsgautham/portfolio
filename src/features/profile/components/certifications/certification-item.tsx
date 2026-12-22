@@ -25,8 +25,7 @@ export function CertificationItem({
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasExternalUrl =
-    Boolean(certification.credentialURL) &&
-    certification.credentialURL !== "#";
+    Boolean(certification.credentialURL) && certification.credentialURL !== "#";
 
   // If certificate image is provided, show full certificate card + lightbox
   if (certification.certificateImageURL) {
@@ -39,7 +38,7 @@ export function CertificationItem({
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label={`Inspect ${certification.title} certificate`}
-            className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <Image
               src={certification.certificateImageURL}

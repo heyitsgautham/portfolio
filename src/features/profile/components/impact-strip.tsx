@@ -4,7 +4,8 @@ const IMPACT_METRICS = [
   {
     value: "55.1% -> 72.4%",
     label: "Voice pickup lift",
-    detail: "Traced 3 root causes across live US dealerships and shipped assistant v2.2",
+    detail:
+      "Traced 3 root causes across live US dealerships and shipped assistant v2.2",
   },
   {
     value: "33.5% -> 84.8%",
@@ -25,10 +26,7 @@ const IMPACT_METRICS = [
 
 export function ImpactStrip() {
   return (
-    <section
-      aria-label="Production engineering impact"
-      className="pt-4 pb-2"
-    >
+    <section aria-label="Production engineering impact" className="pt-4 pb-2">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {IMPACT_METRICS.map((metric) => (
           <div
