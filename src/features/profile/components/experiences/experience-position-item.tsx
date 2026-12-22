@@ -10,8 +10,9 @@ import {
 import { Tag } from "@/components/ui/tag";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import { Prose } from "@/components/ui/typography";
+import { parseDescriptionBlocks } from "@/features/profile/lib/description-blocks";
+import { resolveSkill } from "@/features/profile/lib/skills";
 
-import { TECH_STACK } from "../../data/tech-stack";
 import type { ExperiencePosition } from "../../types/experiences";
 import { ExperienceIcon } from "./experience-position-icon";
 
@@ -97,43 +98,8 @@ export function ExperiencePositionItem({
           <div className="space-y-4 border-t border-border/50 bg-muted/20 p-4">
             {position.description && (
               <Prose>
-                {(() => {
-                  const lines = position.description
-                    .split("\n")
-                    .filter((line) => line.trim().length > 0);
-
-                  const blocks: Array<
-                    | { type: "heading"; text: string }
-                    | { type: "paragraph"; text: string }
-                    | { type: "bullets"; items: string[][] }
-                  > = [];
-
-                  let currentBullets: string[][] = [];
-
-                  for (const line of lines) {
-                    const trimmed = line.trim();
-                    const headingMatch = trimmed.match(/^\*\*(.+?)\*\*$/);
-
-                    if (headingMatch) {
-                      if (currentBullets.length > 0) {
-                        blocks.push({ type: "bullets", items: currentBullets });
-                        currentBullets = [];
-                      }
-                      blocks.push({ type: "heading", text: headingMatch[1] });
-                    } else if (trimmed.startsWith("- ")) {
-                      currentBullets.push([trimmed.substring(2).trim()]);
-                    } else if (currentBullets.length > 0) {
-                      currentBullets[currentBullets.length - 1].push(trimmed);
-                    } else {
-                      blocks.push({ type: "paragraph", text: trimmed });
-                    }
-                  }
-
-                  if (currentBullets.length > 0) {
-                    blocks.push({ type: "bullets", items: currentBullets });
-                  }
-
-                  return blocks.map((block, i) => {
+                {parseDescriptionBlocks(position.description).map(
+                  (block, i) => {
                     if (block.type === "heading") {
                       return (
                         <p
@@ -170,23 +136,16 @@ export function ExperiencePositionItem({
                         ))}
                       </ul>
                     );
-                  });
-                })()}
+                  }
+                )}
               </Prose>
             )}
 
             {Array.isArray(position.skills) && position.skills.length > 0 && (
               <ul className="flex flex-wrap gap-1.5">
                 {position.skills.map((skill, index) => {
-                  const techItem = TECH_STACK.find(
-                    (item) =>
-                      item.title === skill ||
-                      item.displayName === skill ||
-                      item.key === skill.toLowerCase()
-                  );
-                  const iconKey = techItem?.key || skill.toLowerCase();
-                  const displayName =
-                    techItem?.displayName || techItem?.title || skill;
+                  const { techItem, iconKey, displayName } =
+                    resolveSkill(skill);
                   const icon = getIcon(iconKey);
 
                   return (

@@ -3,12 +3,14 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+import { parseSearchParams, simpleOgParamsSchema } from "@/lib/og-params";
 
-  const title = searchParams.get("title") || "Gautham Krishna";
+export async function GET(request: Request) {
+  const parsed = parseSearchParams(request, simpleOgParamsSchema);
+  if ("error" in parsed) return parsed.error;
+  const { title } = parsed.data;
   const subtitle =
-    searchParams.get("subtitle") ||
+    new URL(request.url).searchParams.get("subtitle") ||
     "Founding Full-Stack & AI Engineer · Lokam.ai";
 
   const robotoCondensedMedium = await readFile(

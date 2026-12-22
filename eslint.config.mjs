@@ -21,6 +21,7 @@ const eslintConfig = [
       ".next-dev/**",
       "out/**",
       "build/**",
+      "coverage/**",
       "next-env.d.ts",
       "packages/gk/dist/**",
       "scripts/**",
